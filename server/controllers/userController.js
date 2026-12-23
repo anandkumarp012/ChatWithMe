@@ -4,10 +4,10 @@ import { generateToken } from '../lib/utils.js';
 import User from '../models/User.js';
 
 export const signup = async (req, res) => {
-    const { fullName, email, password, bio } = req.body;
+    const { fullName, email, password} = req.body;
 
     try {
-        if (!fullName || !email || !password || !bio) {
+        if (!fullName || !email || !password) {
             return res.json({ success: false, message: 'Please fill all the fields' });
         }
 
@@ -22,7 +22,6 @@ export const signup = async (req, res) => {
             fullName,
             email,
             password: hashedPassword,
-            bio,
         });
 
         const token = generateToken(newUser._id);
@@ -68,7 +67,7 @@ export const updateProfile = async (req, res) => {
         const { profilePic, fullName, bio } = req.body;
         const userId = req.user._id;
 
-        const updateData = { fullName, bio };
+        const updateData = { fullName};
 
         if (profilePic) {
             const upload = await cloudinary.uploader.upload(profilePic);

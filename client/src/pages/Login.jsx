@@ -1,128 +1,50 @@
 import React, { useContext, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Eye, EyeOff } from 'lucide-react'
-import assets from '../assets/assets'
 import { AuthContext } from '../../context/authContextStore'
 
+const inputClass = 'p-2 w-full border border-gray-500 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500'
 
+const Login = () => {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const { login } = useContext(AuthContext)
 
-const LoginPage = () => {
-  const [currState, setCurrState] = useState("Sign up")
-  const [fullName, setFullName] = useState("")
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [bio, setBio] = useState("")
-  const [isDataSubmitted, setIsDataSubmitted] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-
-  const {login} = useContext(AuthContext);
-
-  const toggleState = (newState) => {
-    setCurrState(newState);
-    setIsDataSubmitted(false);
-    setFullName("");
-    setEmail("");
-    setPassword("");
-    setBio("");
-    setShowPassword(false);
-  };
-
-  const onSubmitHandler = (event) => {
-    event.preventDefault();
-    if (currState === 'Sign up' && !isDataSubmitted) {
-      setIsDataSubmitted(true)
-      return;
-    }
-    login(currState === "Sign up" ? 'signup' : 'login', { fullName, email, password, bio });
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    login('login', { email: email.trim(), password })
   }
 
   return (
-    <div className='min-h-screen bg-cover bg-center flex items-center justify-center gap-8 sm:justify-evenly max-sm:flex-col backdrop-blur-2xl'>
-      {/* left */}
-      <img src="/logo.png" alt="" className='w-[min(30vw,250px)] rounded-md'/>
-      {/* right */}
-      <form onSubmit={onSubmitHandler} autoComplete="off" className='border-2 bg-white/8 text-white border-gray-500 p-6 flex flex-col gap-6 rounded-lg shadow-lg'>
-        <h2 className='font-medium text-2xl flex justify-between items-center'>
-          {currState}
-          {isDataSubmitted && <img
-            onClick={() => toggleState(currState === "Sign up" ? "Login" : "Sign up")}
-            src={assets.arrow_icon}
-            alt=""
-            className='w-5 cursor-pointer'/>}
-          {!isDataSubmitted && <img
-            onClick={() => toggleState(currState === "Sign up" ? "Login" : "Sign up")}
-            src={assets.arrow_icon}
-            alt=""
-            className='w-5 cursor-pointer'/>}
-        </h2>
+    <div className='min-h-screen flex items-center justify-center gap-8 sm:justify-evenly max-sm:flex-col backdrop-blur-2xl p-4'>
+      <img src='/logo.png' alt='BlinkTalk' className='w-[min(30vw,250px)] rounded-md' />
 
-        {currState === "Sign up" && !isDataSubmitted && (
-          <>
-            <input onChange={(e) => setFullName(e.target.value)} value={fullName} type="text" name="new-fullname" autoComplete="off" className='p-2 border border-gray-500 rounded-md focus:outline-none' placeholder="Full Name" required/>
-            <input onChange={(e) => setEmail(e.target.value)} value={email} type="email" name="new-email" autoComplete="off" className='p-2 border border-gray-500 rounded-md focus:outline-none' placeholder="Email Address" required/>
-            <div className='relative flex items-center w-full'>
-              <input onChange={(e) => setPassword(e.target.value)} value={password} type={showPassword ? "text" : "password"} name="new-password" autoComplete="new-password" className='p-2 w-full border border-gray-500 rounded-md focus:outline-none' placeholder="Password" required/>
-              <button type="button" onClick={() => setShowPassword(!showPassword)} className='absolute right-3 text-gray-400 hover:text-gray-200 transition-colors'>
-                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-              </button>
-            </div>
-          </>
-        )}
+      <form onSubmit={handleSubmit} className='w-full max-w-sm border-2 border-gray-500 bg-white/8 text-white p-6 flex flex-col gap-5 rounded-lg shadow-lg'>
+        <h2 className='font-medium text-2xl'>Login</h2>
 
-        {currState === "Login" && (
-          <>
-            <input onChange={(e) => setEmail(e.target.value)} value={email} type="email" name="email" autoComplete="email" className='p-2 border border-gray-500 rounded-md focus:outline-none' placeholder="Email Address" required/>
-            <div className='relative flex items-center w-full'>
-              <input onChange={(e) => setPassword(e.target.value)} value={password} type={showPassword ? "text" : "password"} name="password" autoComplete="current-password" className='p-2 w-full border border-gray-500 rounded-md focus:outline-none' placeholder="Password" required/>
-              <button type="button" onClick={() => setShowPassword(!showPassword)} className='absolute right-3 text-gray-400 hover:text-gray-200 transition-colors'>
-                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-              </button>
-            </div>
-          </>
-        )}
+        <input type='email' autoComplete='email' placeholder='Email address' className={inputClass}
+          value={email} onChange={(e) => setEmail(e.target.value)} required />
 
-        {currState === "Sign up" && isDataSubmitted && (
-          <textarea
-            onChange={(e) => setBio(e.target.value)}
-            value={bio}
-            rows={4}
-            className='p-2 border border-gray-500 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500'
-            placeholder='Provide a short bio...'
-            required>
-          </textarea>
-        )}
+        <div className='relative'>
+          <input type={showPassword ? 'text' : 'password'} autoComplete='current-password' placeholder='Password' className={`${inputClass} pr-10`}
+            value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <button type='button' aria-label={showPassword ? 'Hide password' : 'Show password'}
+            onClick={() => setShowPassword(!showPassword)} className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400'>
+            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+          </button>
+        </div>
 
-        <button type='submit' className='py-3 bg-linear-to-r from-purple-400 to-violet-600 text-white rounded-md cursor-pointer hover:opacity-90 transition-opacity'>
-          {currState === "Sign up" ? "Create Account" : "Login Now"}
+        <button type='submit' className='py-3 bg-linear-to-r from-purple-400 to-violet-600 rounded-md cursor-pointer hover:opacity-90'>
+          Login
         </button>
 
-        <div className='flex items-center gap-2 text-sm text-gray-500'>
-          <input type="checkbox" required />
-          <p>Agree to the terms of use & privacy policy.</p>
-        </div>
-
-        <div className='text-sm text-gray-500 text-center'>
-          {currState === "Sign up" ? (
-            <p>Already have an account?
-              <span
-                onClick={() => toggleState("Login")}
-                className='text-violet-400 cursor-pointer underline ml-1'>
-                Login here
-              </span>
-            </p>
-          ) : (
-            <p className='text-sm text-gray-400'>Create an account?
-              <span
-                onClick={() => toggleState("Sign up")}
-                className='text-violet-400 cursor-pointer underline ml-1'>
-                Click here
-              </span>
-            </p>
-          )}
-        </div>
-
+        <p className='text-sm text-gray-400 text-center'>
+          New here? <Link to='/signup' className='text-violet-400 underline'>Create an account</Link>
+        </p>
       </form>
     </div>
   )
 }
 
-export default LoginPage
+export default Login
