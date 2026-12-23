@@ -2,34 +2,80 @@
 
 @import "tailwindcss";
 
+:root,
+[data-theme="cream"] {
+  --app-background: #f6f0e4;
+  --surface: #fffaf1;
+  --surface-muted: #f0e7d8;
+  --surface-hover: #e9dfcf;
+  --surface-selected: #e5d4bc;
+  --text-color: #443b32;
+  --text-muted: #786c5e;
+  --text-subtle: #9a8d7c;
+  --border-color: #e5dac8;
+  --input-border: #d8cbb7;
+  --accent-color: #a85e3b;
+  --accent-hover: #8f4d30;
+  --accent-foreground: #ffffff;
+  --message-received: #eee4d4;
+}
+
+[data-theme="white"] {
+  --app-background: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f5f5f4;
+  --surface-hover: #f0f0ef;
+  --surface-selected: #e7e5e4;
+  --text-color: #292524;
+  --text-muted: #78716c;
+  --text-subtle: #a8a29e;
+  --border-color: #e7e5e4;
+  --input-border: #d6d3d1;
+  --message-received: #f5f5f4;
+}
+
+[data-theme="ash"] {
+  --app-background: #e7e8e9;
+  --surface: #f4f4f5;
+  --surface-muted: #dfe1e3;
+  --surface-hover: #d4d6d8;
+  --surface-selected: #cfd1d4;
+  --text-color: #303236;
+  --text-muted: #62666d;
+  --text-subtle: #777b82;
+  --border-color: #c7c9cc;
+  --input-border: #bfc2c6;
+  --message-received: #e3e5e7;
+}
+
 @theme {
-  --color-background: hsl(42 50% 96%);
-  --color-foreground: hsl(30 16% 23%);
+  --color-background: var(--app-background);
+  --color-foreground: var(--text-color);
 
-  --color-card: hsl(42 60% 98%);
-  --color-card-foreground: hsl(30 16% 23%);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text-color);
 
-  --color-popover: hsl(42 60% 98%);
-  --color-popover-foreground: hsl(30 16% 23%);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text-color);
 
-  --color-primary: hsl(20 45% 43%);
-  --color-primary-foreground: hsl(42 50% 96%);
+  --color-primary: var(--accent-color);
+  --color-primary-foreground: var(--accent-foreground);
 
-  --color-secondary: hsl(38 35% 90%);
-  --color-secondary-foreground: hsl(30 16% 23%);
+  --color-secondary: var(--surface-muted);
+  --color-secondary-foreground: var(--text-color);
 
-  --color-muted: hsl(38 35% 90%);
-  --color-muted-foreground: hsl(30 10% 46%);
+  --color-muted: var(--surface-muted);
+  --color-muted-foreground: var(--text-muted);
 
-  --color-accent: hsl(38 35% 90%);
-  --color-accent-foreground: hsl(30 16% 23%);
+  --color-accent: var(--surface-muted);
+  --color-accent-foreground: var(--text-color);
 
   --color-destructive: hsl(0 65% 52%);
-  --color-destructive-foreground: hsl(42 50% 96%);
+  --color-destructive-foreground: var(--accent-foreground);
 
-  --color-border: hsl(35 26% 82%);
-  --color-input: hsl(35 26% 82%);
-  --color-ring: hsl(20 45% 43%);
+  --color-border: var(--border-color);
+  --color-input: var(--input-border);
+  --color-ring: var(--accent-color);
 
   --radius-lg: 0.5rem;
   --radius-md: calc(0.5rem - 2px);
@@ -43,8 +89,8 @@
 body {
   min-width: 320px;
   min-height: 100vh;
-  background-color: #f6f0e4;
-  color: #443b32;
+  background-color: var(--app-background);
+  color: var(--text-color);
 }
 
 .brand-title {
@@ -64,7 +110,7 @@ body {
   display: inline-block;
   height: 0.8em;
   margin-left: 0.12em;
-  border-right: 2px solid #a85e3b;
+  border-right: 2px solid var(--accent-color);
   vertical-align: -0.08em;
   animation: brand-caret 700ms steps(1, end) infinite;
 }

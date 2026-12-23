@@ -10,7 +10,7 @@ const Home = () => {
   return (
     <div className='w-full h-screen sm:px-[10%] sm:py-[5%]'>
       <div
-        className={`bg-[#fffaf1] border border-[#e5dac8] shadow-xl shadow-[#796349]/10 rounded-2xl overflow-hidden h-full grid relative
+        className={`bg-[var(--surface)] border border-[var(--border-color)] shadow-xl shadow-[#796349]/10 rounded-2xl overflow-hidden h-full grid relative
         ${selectedUser 
           ? "md:grid-cols-[1fr_1.8fr_0.9fr]" 
           : "md:grid-cols-2"
