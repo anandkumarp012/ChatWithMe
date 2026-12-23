@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Eye, EyeOff } from 'lucide-react'
 import { AuthContext } from '../../context/authContextStore'
 
-const inputClass = 'p-2 w-full border border-gray-500 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500'
+const inputClass = 'p-2 w-full border border-[#d8cbb7] bg-white rounded-md placeholder:text-[#9a8d7c] focus:outline-none focus:ring-2 focus:ring-[#a85e3b]'
 
 const Login = () => {
   const [email, setEmail] = useState('')
@@ -17,10 +17,10 @@ const Login = () => {
   }
 
   return (
-    <div className='min-h-screen flex items-center justify-center gap-8 sm:justify-evenly max-sm:flex-col backdrop-blur-2xl p-4'>
-      <img src='/logo.png' alt='BlinkTalk' className='w-[min(30vw,250px)] rounded-md' />
+    <div className='min-h-screen flex items-center justify-center gap-8 sm:justify-evenly max-sm:flex-col p-4'>
+      <p className='brand-title text-4xl sm:text-5xl font-semibold tracking-tight text-[#443b32] text-center'>Chat with me</p>
 
-      <form onSubmit={handleSubmit} className='w-full max-w-sm border-2 border-gray-500 bg-white/8 text-white p-6 flex flex-col gap-5 rounded-lg shadow-lg'>
+      <form onSubmit={handleSubmit} className='w-full max-w-sm border border-[#e5dac8] bg-[#fffaf1] text-[#443b32] p-6 flex flex-col gap-5 rounded-2xl shadow-lg shadow-[#796349]/10'>
         <h2 className='font-medium text-2xl'>Login</h2>
 
         <input type='email' autoComplete='email' placeholder='Email address' className={inputClass}
@@ -30,17 +30,17 @@ const Login = () => {
           <input type={showPassword ? 'text' : 'password'} autoComplete='current-password' placeholder='Password' className={`${inputClass} pr-10`}
             value={password} onChange={(e) => setPassword(e.target.value)} required />
           <button type='button' aria-label={showPassword ? 'Hide password' : 'Show password'}
-            onClick={() => setShowPassword(!showPassword)} className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400'>
+            onClick={() => setShowPassword(!showPassword)} className='absolute right-3 top-1/2 -translate-y-1/2 text-[#887967]'>
             {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
           </button>
         </div>
 
-        <button type='submit' className='py-3 bg-linear-to-r from-purple-400 to-violet-600 rounded-md cursor-pointer hover:opacity-90'>
+        <button type='submit' className='py-3 bg-[#a85e3b] text-white rounded-md cursor-pointer hover:bg-[#8f4d30]'>
           Login
         </button>
 
-        <p className='text-sm text-gray-400 text-center'>
-          New here? <Link to='/signup' className='text-violet-400 underline'>Create an account</Link>
+        <p className='text-sm text-[#786c5e] text-center'>
+          New here? <Link to='/signup' className='text-[#9a5032] underline'>Create an account</Link>
         </p>
       </form>
     </div>

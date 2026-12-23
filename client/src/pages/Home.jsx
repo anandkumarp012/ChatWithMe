@@ -8,9 +8,9 @@ const Home = () => {
   const { selectedUser } = useContext(ChatContext)
 
   return (
-    <div className='border w-full h-screen sm:px-[10%] sm:py-[5%]'>
+    <div className='w-full h-screen sm:px-[10%] sm:py-[5%]'>
       <div
-        className={`backdrop-blur-xl border-2 border-gray-600 rounded-2xl overflow-hidden h-full grid relative 
+        className={`bg-[#fffaf1] border border-[#e5dac8] shadow-xl shadow-[#796349]/10 rounded-2xl overflow-hidden h-full grid relative
         ${selectedUser 
           ? "md:grid-cols-[1fr_1.8fr_0.9fr]" 
           : "md:grid-cols-2"

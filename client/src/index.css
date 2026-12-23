@@ -3,40 +3,88 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(222.2 84% 4.9%);
+  --color-background: hsl(42 50% 96%);
+  --color-foreground: hsl(30 16% 23%);
 
-  --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(222.2 84% 4.9%);
+  --color-card: hsl(42 60% 98%);
+  --color-card-foreground: hsl(30 16% 23%);
 
-  --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(222.2 84% 4.9%);
+  --color-popover: hsl(42 60% 98%);
+  --color-popover-foreground: hsl(30 16% 23%);
 
-  --color-primary: hsl(222.2 47.4% 11.2%);
-  --color-primary-foreground: hsl(210 40% 98%);
+  --color-primary: hsl(20 45% 43%);
+  --color-primary-foreground: hsl(42 50% 96%);
 
-  --color-secondary: hsl(210 40% 96.1%);
-  --color-secondary-foreground: hsl(222.2 47.4% 11.2%);
+  --color-secondary: hsl(38 35% 90%);
+  --color-secondary-foreground: hsl(30 16% 23%);
 
-  --color-muted: hsl(210 40% 96.1%);
-  --color-muted-foreground: hsl(215.4 16.3% 46.9%);
+  --color-muted: hsl(38 35% 90%);
+  --color-muted-foreground: hsl(30 10% 46%);
 
-  --color-accent: hsl(210 40% 96.1%);
-  --color-accent-foreground: hsl(222.2 47.4% 11.2%);
+  --color-accent: hsl(38 35% 90%);
+  --color-accent-foreground: hsl(30 16% 23%);
 
-  --color-destructive: hsl(0 84.2% 60.2%);
-  --color-destructive-foreground: hsl(210 40% 98%);
+  --color-destructive: hsl(0 65% 52%);
+  --color-destructive-foreground: hsl(42 50% 96%);
 
-  --color-border: hsl(214.3 31.8% 91.4%);
-  --color-input: hsl(214.3 31.8% 91.4%);
-  --color-ring: hsl(222.2 84% 4.9%);
+  --color-border: hsl(35 26% 82%);
+  --color-input: hsl(35 26% 82%);
+  --color-ring: hsl(20 45% 43%);
 
   --radius-lg: 0.5rem;
   --radius-md: calc(0.5rem - 2px);
   --radius-sm: calc(0.5rem - 4px);
 }
-*{
+
+* {
   font-family: 'Outfit', sans-serif;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f6f0e4;
+  color: #443b32;
+}
+
+.brand-title {
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+  animation: brand-typewriter 1.5s steps(12, end) forwards;
+}
+
+@keyframes brand-typewriter {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.brand-title::after {
+  content: '';
+  display: inline-block;
+  height: 0.8em;
+  margin-left: 0.12em;
+  border-right: 2px solid #a85e3b;
+  vertical-align: -0.08em;
+  animation: brand-caret 700ms steps(1, end) infinite;
+}
+
+@keyframes brand-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-title {
+    animation: none;
+    clip-path: none;
+  }
+
+  .brand-title::after {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 ::-webkit-scrollbar {

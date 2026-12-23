@@ -50,11 +50,11 @@ const ChatContainer = () => {
   }
 
   return selectedUser ? (
-    <div className='h-full overflow-scroll relative backdrop-blur-lg'>
-      <div className='flex items-center gap-3 py-3 mx-4 border-b border-stone-500'>
+    <div className='h-full overflow-scroll relative bg-[#fffaf1]'>
+      <div className='flex items-center gap-3 py-3 mx-4 border-b border-[#e5dac8]'>
         <img src={selectedUser?.profilePic || assets.avatar_icon} alt='' className='w-8 rounded-full' />
 
-        <p className='flex-1 text-lg text-white flex items-center gap-2'>
+        <p className='flex-1 text-lg text-[#443b32] flex items-center gap-2'>
           {selectedUser?.fullName}
           <span
             className={`w-2 h-2 rounded-full ${
@@ -67,13 +67,13 @@ const ChatContainer = () => {
           onClick={() => setSelectedUser(null)}
           src={assets.arrow_icon}
           alt=''
-          className='md:hidden max-w-7'
+          className='md:hidden max-w-7 brightness-0 opacity-60'
         />
 
         <img
           src={assets.help_icon}
           alt=''
-          className='max-md:hidden max-w-5'
+          className='max-md:hidden max-w-5 brightness-0 opacity-60'
         />
       </div>
 
@@ -89,11 +89,15 @@ const ChatContainer = () => {
               <img
                 src={msg.image}
                 alt=''
-                className='max-w-57.5 border border-gray-700 rounded-lg overflow-hidden mb-8'
+                className='max-w-57.5 border border-[#e5dac8] rounded-lg overflow-hidden mb-8'
               />
             ) : (
               <p
-                className={`p-2 max-w-50 md:text-sm font-light rounded-lg mb-8 break-all bg-violet-500/30 text-white ${
+                className={`p-2 max-w-50 md:text-sm font-light rounded-lg mb-8 break-all ${
+                  msg.senderId === authUser?._id
+                    ? 'bg-[#a85e3b] text-white'
+                    : 'bg-[#eee4d4] text-[#443b32]'
+                } ${
                   msg.senderId === authUser?._id ? 'rounded-br-none' : 'rounded-bl-none'
                 }`}
               >
@@ -111,7 +115,7 @@ const ChatContainer = () => {
                 alt=''
                 className='w-7 rounded-full'
               />
-              <p className='text-gray-500'>{formateMessageTime(msg.createdAt)}</p>
+              <p className='text-[#8a7e6e]'>{formateMessageTime(msg.createdAt)}</p>
             </div>
           </div>
         ))}
@@ -129,7 +133,7 @@ const ChatContainer = () => {
               />
             </div>
           )}
-          <div className='flex-1 flex items-center bg-gray-100/12 px-3 rounded-full'>
+          <div className='flex-1 flex items-center bg-[#f0e7d8] border border-[#e5dac8] px-3 rounded-full'>
             <input
               onChange={(e) => setInput(e.target.value)}
               value={input}
@@ -141,19 +145,19 @@ const ChatContainer = () => {
               }}
               type='text'
               placeholder={selectedDate ? `Scheduled for ${selectedDate.toLocaleDateString()}` : 'Send a message'}
-              className='flex-1 text-sm p-3 border-none bg-transparent outline-none text-white placeholder-gray-400'
+              className='flex-1 text-sm p-3 border-none bg-transparent outline-none text-[#443b32] placeholder-[#9a8d7c]'
             />
             {selectedDate && (
               <button 
                 onClick={() => setSelectedDate(null)} 
-                className="text-xs text-gray-400 hover:text-white mr-2"
+                className="text-xs text-[#8a7e6e] hover:text-[#443b32] mr-2"
               >
                 Clear Date
               </button>
             )}
             <button
                onClick={() => setShowCalendar(!showCalendar)}
-               className="mr-3 text-gray-400 hover:text-white transition-colors"
+               className="mr-3 text-[#8a7e6e] hover:text-[#443b32] transition-colors"
                title="Schedule message"
             >
                <CalendarIcon className="w-5 h-5 cursor-pointer" />
@@ -166,10 +170,10 @@ const ChatContainer = () => {
               hidden
             />
             <label htmlFor='image'>
-              <img src={assets.gallery_icon} alt='' className='w-5 mr-2 cursor-pointer' />
+              <img src={assets.gallery_icon} alt='' className='w-5 mr-2 cursor-pointer brightness-0 opacity-60' />
             </label>
           </div>
-          <img onClick={handleSendMessage} src={assets.send_button} alt='' className='w-7 cursor-pointer' />
+          <img onClick={handleSendMessage} src={assets.send_button} alt='' className='w-7 cursor-pointer brightness-0 opacity-60' />
         </div>
       </div>
     </div>
